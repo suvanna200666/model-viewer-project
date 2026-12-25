@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model Viewer — анимации</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #111; color: #eee; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px; }
+    .card { background: #1c1c1c; border-radius: 12px; padding: 12px; }
+    .card h2 { font-size: 16px; margin: 0 0 8px; }
+    model-viewer { width: 100%; height: 360px; background: #222; border-radius: 8px; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="grid">
+
+    <!-- 1. Автозапуск анимации -->
+    <div class="card">
+      <h2>1. Autoplay — автозапуск клипа</h2>
+      <model-viewer
+        id="autoplay-viewer"
+        src="model.glb"
+        camera-controls
+        touch-action="pan-y"
+        autoplay
+        animation-name="Action1"
+        shadow-intensity="1"
+        alt="Анимированная 3D-модель">
+      </model-viewer>
+    </div>
+
+    <!-- 2. Автопереход между клипами (crossfade) -->
+    <div class="card">
+      <h2>2. Crossfade — автопереход между клипами</h2>
+      <model-viewer
+        id="crossfade-viewer"
+        src="model.glb"
+        camera-controls
+        touch-action="pan-y"
+        autoplay
+        animation-name="Action1"
+        shadow-intensity="1"
+        alt="Анимированная 3D-модель">
+      </model-viewer>
+    </div>
+
+  </div>
+
+  <!-- Подключаем model-viewer как модуль -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+  <script type="module">
+    // ===== Crossfade: автопереход между клипами =====
+    const crossfadeViewer = document.querySelector('#crossfade-viewer');
+
+    // Имена клипов из вашего .glb
+    const CLIPS = ['Action1', 'Action2'];
+    let clipIndex = 0;
+
+    setInterval(() => {
+      clipIndex = (clipIndex + 1) % CLIPS.length;
+      crossfadeViewer.animationName = CLIPS[clipIndex]; // смена → crossfade
+    }, 2000);
+  </script>
+</body>
+</html>
